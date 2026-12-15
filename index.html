@@ -34,12 +34,39 @@ button {
   margin-top: 12px;
   cursor: pointer;
 }
-#message { display: none; margin-top: 25px; }
-video { width: 100%; border-radius: 10px; }
-.caption {
+#message {
+    display: none;
+    width: 100%;
+    max-width: 520px;
+    margin: 25px auto;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
+
+#message video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+#message .caption {
+    background: white;
+    color: #111;
+    padding: 20px;
     text-align: left;
-    line-height: 1.7;
     font-size: 18px;
+    line-height: 1.6;
+}
+
+#message .caption a {
+    color: #168acb;
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
 a { font-weight: bold; }
 </style>
