@@ -1,177 +1,82 @@
 <!DOCTYPE html>
-
-<html lang=“en”>
-
+<html lang="en">
 <head>
-
-<meta charset=“UTF-8”>
-
-<meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Web Bot</title>
-
 <style>
-
 body {
-
   margin: 0;
-
   background: #e9eef5;
-
   font-family: Arial, sans-serif;
-
-  display: flex;
-
-  justify-content: center;
-
-  min-height: 100vh;
-
 }
-
 .container {
-
   background: white;
-
-  width: 100%;
-
   max-width: 430px;
-
+  min-height: 100vh;
+  margin: auto;
   padding: 25px;
-
   box-sizing: border-box;
-
   text-align: center;
-
 }
-
-h2 { color: #222; }
-
 button {
-
   background: #229ed9;
-
   color: white;
-
-  border: none;
-
+  border: 0;
   border-radius: 8px;
-
   padding: 14px;
-
   width: 100%;
-
   font-size: 16px;
-
   margin-top: 12px;
-
   cursor: pointer;
-
 }
-
 #message { display: none; margin-top: 25px; }
-
-video {
-
-  width: 100%;
-
-  border-radius: 10px;
-
-}
-
-.caption {
-
-  text-align: left;
-
-  line-height: 1.6;
-
-  margin-top: 15px;
-
-  color: #333;
-
-}
-
-.secondary { background: #168ac0; }
-
+video { width: 100%; border-radius: 10px; }
+.caption { text-align: left; line-height: 1.6; }
 </style>
-
 </head>
-
 <body>
-
-<div class=“container”>
+<div class="container">
 
 <h2>My Web Bot</h2>
-
 <p>Welcome! Press START to continue.</p>
 
-<button id=“start” onclick=“startBot()”>START</button>
+<button id="start" onclick="startBot()">START</button>
 
-<div id=“message”>
-
-  <video id=“myVideo” controls playsinline>
-
-    <source src=“video.mp4” type=“video/mp4”>
-
-    Your browser does not support video.
-
+<div id="message">
+  <video id="myVideo" controls playsinline preload="metadata">
+    <source src="video_2026-12-12_17-09-43.mp4" type="video/mp4">
   </video>
 
-  <div class=“caption”>
-
+  <div class="caption">
     <strong>Welcome!</strong>
-
     <p>Replace this text with your video caption.</p>
-
   </div>
 
-  <button onclick=“showMessage()”>Continue</button>
-
-  <button class=“secondary” onclick=“replayVideo()”>Watch Again</button>
-
-  <p id=“reply”></p>
-
+  <button onclick="showMessage()">Continue</button>
+  <button onclick="replayVideo()">Watch Again</button>
+  <p id="reply"></p>
 </div>
 
 </div>
 
 <script>
-
 function startBot() {
-
-  document.getElementById(“start”).style.display = “none”;
-
-  document.getElementById(“message”).style.display = “block”;
-
-  const video = document.getElementById(“myVideo”);
-
-  video.play().catch(() => {
-
-    video.controls = true;
-
-  });
-
+  document.getElementById("start").style.display = "none";
+  document.getElementById("message").style.display = "block";
+  document.getElementById("myVideo").play().catch(() => {});
 }
 
 function showMessage() {
-
-  document.getElementById(“reply”).textContent =
-
-    “Thank you! You’ve completed this step.”;
-
+  document.getElementById("reply").textContent =
+    "Thank you! You've completed this step.";
 }
 
 function replayVideo() {
-
-  const video = document.getElementById(“myVideo”);
-
+  const video = document.getElementById("myVideo");
   video.currentTime = 0;
-
   video.play();
-
 }
-
 </script>
-
 </body>
-
 </html>
