@@ -1,183 +1,788 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>My Web Bot</title>
+
+
+
 <style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+
 body {
+
     margin: 0;
-background-color: #a8dba8;
-background-image: url('./background.png');
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-background-attachment: fixed;
+
+    background-color: #a8dba8;
+
+    background-image: url('./background.png');
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+
+    font-family: Arial, Helvetica, sans-serif;
+
 }
+
+
+
 .container {
-  background: transparent;
-  max-width: 430px;
-  min-height: 100vh;
-  margin: auto;
-  padding: 25px;
-  box-sizing: border-box;
-  text-align: center;
+
+    background: transparent;
+
+    max-width: 430px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 25px;
+
+    text-align: center;
+
 }
+
+
+
 button {
-  background: #229ed9;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 14px;
-  width: 100%;
-  font-size: 16px;
-  margin-top: 12px;
-  cursor: pointer;
-}
-#message {
-    display: none;
+
+    background: #229ed9;
+
+    color: white;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    padding: 14px;
+
     width: 100%;
-    max-width: 520px;
-    margin: 25px auto;
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+
+    font-size: 16px;
+
+    margin-top: 12px;
+
+    cursor: pointer;
+
 }
+
+
+
+h2 {
+
+    font-size: 26px;
+
+    font-weight: bold;
+
+    color: white;
+
+}
+
+
+
+#message {
+
+    display: none;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: 25px auto;
+
+    background: white;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+
+}
+
+
 
 #message video {
+
     display: block;
+
     width: 100%;
+
     height: auto;
-    border-radius: 0;
+
     object-fit: cover;
+
 }
+
+
 
 #message .caption {
+
     background: white;
+
     color: #111;
+
     padding: 20px;
+
     text-align: left;
+
     font-size: 18px;
-    font-family: Arial, Helvetica, sans-serif;
+
     font-weight: normal;
+
     line-height: 1.6;
+
 }
 
-#message .caption a {
+
+
+#message .caption a:not(.admin-button) {
+
     color: #168acb;
+
     font-weight: bold;
+
     text-decoration: none;
+
     overflow-wrap: anywhere;
+
 }
-    
-a { font-weight: bold; }
-h2 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 26px;
-    font-weight: bold;
+
+
+
+.payment-line {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    font-size: 16px;
+
+    line-height: 2;
+
+}
+
+
+
+.payment-name,
+
+.dm-label {
+
+    font-weight: 900;
+
+}
+
+
+
+.brand-logo {
+
+    width: 20px;
+
+    height: 20px;
+
+    object-fit: contain;
+
+    display: inline-block;
+
+    vertical-align: middle;
+
+}
+
+
+
+@keyframes adminGlow {
+
+    0%, 100% {
+
+        box-shadow: 0 0 4px #38bdf8,
+
+                    0 0 8px #38bdf8;
+
+    }
+
+    50% {
+
+        box-shadow: 0 0 12px #38bdf8,
+
+                    0 0 25px #38bdf8;
+
+    }
+
+}
+
+
+
+.admin-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 3px 9px;
+
+    margin-left: 2px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(135deg, #36bafa, #087bd3);
+
+    color: white !important;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    text-decoration: none;
+
+    vertical-align: middle;
+
+    animation: adminGlow 1.8s ease-in-out infinite;
+
+}
+
+
+
+.admin-button svg {
+
+    width: 15px;
+
+    height: 15px;
+
+    fill: white;
+
+}
+
+
+
+.bottom-admin {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    background: linear-gradient(135deg,#16a5ed,#087bd3);
+
     color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    padding: 9px 12px;
+
+    border-radius: 40px;
+
+    margin-top: 18px;
+
+    margin-bottom: 15px;
+
 }
+
+
+
+.telegram-circle {
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.telegram-circle svg {
+
+    width: 21px;
+
+    height: 21px;
+
+    fill: #168bd2;
+
+}
+
+
+
+/* Slow blinking animation for all emojis */
+
+
+
+@keyframes emojiBlink {
+
+    0%, 100% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        opacity: 0.45;
+
+    }
+
+}
+
+
+
+.emoji {
+
+    display: inline-block;
+
+    animation: emojiBlink 2.5s ease-in-out infinite;
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .emoji,
+
+    .admin-button {
+
+        animation: none;
+
+    }
+
+}
+
 </style>
+
 </head>
+
+
+
 <body>
+
 <div class="container">
 
+
+
 <h2>🧸🌸CPs & PYTz🌸🧸</h2>
+
 <p>Welcome! Press START to continue.</p>
+
+
 
 <button id="start" onclick="startBot()">START</button>
 
+
+
 <div id="message">
-  <video id="myVideo" playsinline preload="metadata" loop>
-    <source src="video_2026-12-12_17-09-43.mp4" type="video/mp4">
-  </video>
 
-  <div class="caption">
 
-<br>{<strong>C*P & Pytz</strong>} (🏅 <strong>PREMIUM</strong> 🏅)
 
-<p>
-🌸 ⏩ <strong>5-13</strong> yrs <strong>C*Ps</strong> - $20<br><br>
-  
-  
-🌹⏩ <strong>15-19</strong> yrs <strong>PY*Tz</strong> - $15
-</p>
+    <video id="myVideo" playsinline preload="metadata" loop>
 
-<br><strong>💰 PAYMENT OPTIONS:</strong>
+        <source src="video_2026-12-12_17-09-43.mp4" type="video/mp4">
 
-<p>🎴 PURCHASE GIFT CARDS ⤵️</p>
+    </video>
 
-<p>
-💳 <strong>Rewarble</strong> Gift Card:<br>
-<a href="https://www.g2a.com/paypal-gift-card-20-usd-by-rewarble-global-i10000339995011" target="_blank">Purchase Here</a>
-</p>
 
-<p>
-💳 <strong>Binance</strong> Gift Card:<br>
-<a href="https://www.g2a.com/binance-gift-card-20-usdt-key-i10000301475012?suid=7578b0a9-9ccf-418f-9ed6-e23b8255fe70" target="_blank">Purchase Here</a>
-</p>
 
-<strong>💎 CRYPTO PAYMENT ⤵️</strong>
+    <div class="caption">
 
-<p><strong>Bitcoin</strong> (BTC):</p>
-<button onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn')">📋 Copy BTC Address</button>
 
-<p><strong>USDT</strong> (BEP20):</p>
-<button onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903')">📋 Copy USDT Address</button>
 
-<p>
-📩 Send A <strong>Payment Screenshot</strong> to Admin Here:
-<a href="https://t.me/FreakzTG" target="_blank">📲FreakzTG</a>
-</p>
+        <br>{<strong>C*P & Pytz</strong>} (🏅 <strong>PREMIUM</strong> 🏅)
 
-<p>💯 Thank you for choosing us!</p>
+
+
+        <p>
+
+            🌸 ⏩ <strong>5-13</strong> yrs <strong>C*Ps</strong> - $20
+
+            <br><br>
+
+            🌹⏩ <strong>15-19</strong> yrs <strong>PY*Tz</strong> - $15
+
+        </p>
+
+
+
+        <br><strong>💰 PAYMENT OPTIONS:</strong>
+
+
+
+        <p>🎴 PURCHASE GIFT CARDS ⤵️</p>
+
+
+
+        <p>
+
+            💳 <strong>Rewarble</strong> Gift Card:<br>
+
+            <a href="https://www.g2a.com/paypal-gift-card-20-usd-by-rewarble-global-i10000339995011"
+
+               target="_blank" rel="noopener">Purchase Here</a>
+
+        </p>
+
+
+
+        <p>
+
+            💳 <strong>Binance</strong> Gift Card:<br>
+
+            <a href="https://www.g2a.com/binance-gift-card-20-usdt-key-i10000301475012?suid=7578b0a9-9ccf-418f-9ed6-e23b8255fe70"
+
+               target="_blank" rel="noopener">Purchase Here</a>
+
+        </p>
+
+
+
+        <strong>💎 CRYPTO PAYMENT ⤵️</strong>
+
+
+
+        <p><strong>Bitcoin</strong> (BTC):</p>
+
+
+
+        <button onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn')">
+
+            📋 Copy BTC Address
+
+        </button>
+
+
+
+        <p><strong>USDT</strong> (BEP20):</p>
+
+
+
+        <button onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903')">
+
+            📋 Copy USDT Address
+
+        </button>
+
+
+
+        <p class="payment-line">
+
+            For
+
+
+
+            <img class="brand-logo"
+
+                 src="https://cdn.simpleicons.org/paypal/003087"
+
+                 alt="PayPal logo">
+
+
+
+            <span class="payment-name">PayPal</span>,
+
+
+
+            <img class="brand-logo"
+
+                 src="https://cdn.simpleicons.org/cashapp/00D632"
+
+                 alt="Cash App logo">
+
+
+
+            <span class="payment-name">Cash App</span>,
+
+
+
+            or any other payment method,
+
+
+
+            <span class="dm-label">DM:</span>
+
+
+
+            <a class="admin-button"
+
+               href="https://t.me/FreakzTG"
+
+               target="_blank" rel="noopener">
+
+
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M21.8 3.2 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.3.2z"/>
+
+                </svg>
+
+
+
+                Admin
+
+            </a>
+
+        </p>
+
+
+
+        <p>
+
+            📩 Send A <strong>Payment Screenshot</strong> to Admin Here:
+
+            <a href="https://t.me/FreakzTG"
+
+               target="_blank" rel="noopener">📲FreakzTG</a>
+
+        </p>
+
+
+
+        <p>💯 Thank you for choosing us!</p>
+
+
+
+    </div>
 
 </div>
 
-<script>
-function copyText(text) {
-  navigator.clipboard.writeText(text)
-    .then(() => alert("Copied successfully!"))
-    .catch(() => alert("Please copy manually."));
-}
-</script>
-  </div>
 
-  
-  <p id="reply"></p>
-</div>
 
-<a href="https://t.me/FreakzTG" target="_blank"
-style="display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,#16a5ed,#087bd3); color:white; text-decoration:none; font-size:15px; font-weight:bold; padding:9px 12px; border-radius:40px; margin-top:18px; margin-bottom:15px;">
+<a class="bottom-admin"
 
-<span style="width:34px; height:34px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-<svg viewBox="0 0 24 24" width="21" height="21" fill="#168bd2">
-<path d="M21.8 3.2 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.3.2z"/>
-</svg>
-</span>
+   href="https://t.me/FreakzTG"
 
-<span>Chat Admin to Make a Request</span>
+   target="_blank" rel="noopener">
+
+
+
+    <span class="telegram-circle">
+
+        <svg viewBox="0 0 24 24">
+
+            <path d="M21.8 3.2 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.3.2z"/>
+
+        </svg>
+
+    </span>
+
+
+
+    <span>Chat Admin to Make a Request</span>
+
 </a>
+
+
+
 </div>
 
+
+
 <script>
+
+
+
+/* Copy payment addresses */
+
+
+
+function copyText(text) {
+
+    navigator.clipboard.writeText(text)
+
+        .then(() => alert("Copied successfully!"))
+
+        .catch(() => alert("Please copy manually."));
+
+}
+
+
+
+/* Start the bot */
+
+
+
 function startBot() {
-  document.getElementById("start").style.display = "none";
-  document.getElementById("message").style.display = "block";
-  document.getElementById("myVideo").play().catch(() => {});
+
+    document.getElementById("start").style.display = "none";
+
+    document.getElementById("message").style.display = "block";
+
+
+
+    document.getElementById("myVideo").play().catch(() => {});
+
 }
 
-function showMessage() {
-  document.getElementById("reply").textContent =
-    "Thank you! You've completed this step.";
+
+
+/* Apply slow blinking to emojis throughout the page */
+
+
+
+function blinkEmojis() {
+
+    const emojiRegex =
+
+        /(\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\p{Emoji_Modifier})?)*)/gu;
+
+
+
+    const walker = document.createTreeWalker(
+
+        document.body,
+
+        NodeFilter.SHOW_TEXT,
+
+        {
+
+            acceptNode(node) {
+
+                if (!node.textContent.trim()) {
+
+                    return NodeFilter.FILTER_REJECT;
+
+                }
+
+
+
+                const parent = node.parentElement;
+
+
+
+                if (!parent ||
+
+                    parent.closest('script, style, svg, .emoji')) {
+
+                    return NodeFilter.FILTER_REJECT;
+
+                }
+
+
+
+                return NodeFilter.FILTER_ACCEPT;
+
+            }
+
+        }
+
+    );
+
+
+
+    const textNodes = [];
+
+
+
+    while (walker.nextNode()) {
+
+        textNodes.push(walker.currentNode);
+
+    }
+
+
+
+    textNodes.forEach(node => {
+
+        const parts = node.textContent.split(emojiRegex);
+
+
+
+        if (parts.length === 1) return;
+
+
+
+        const fragment = document.createDocumentFragment();
+
+
+
+        parts.forEach(part => {
+
+            if (!part) return;
+
+
+
+            if (/\p{Extended_Pictographic}/u.test(part)) {
+
+                const span = document.createElement('span');
+
+                span.className = 'emoji';
+
+                span.textContent = part;
+
+                fragment.appendChild(span);
+
+            } else {
+
+                fragment.appendChild(
+
+                    document.createTextNode(part)
+
+                );
+
+            }
+
+        });
+
+
+
+        node.parentNode.replaceChild(fragment, node);
+
+    });
+
 }
 
-function replayVideo() {
-  const video = document.getElementById("myVideo");
-  video.currentTime = 0;
-  video.play();
-}
+
+
+blinkEmojis();
+
+
+
 </script>
+
+
+
 </body>
+
 </html>
+
