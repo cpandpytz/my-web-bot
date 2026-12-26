@@ -1,9 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
 
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>My Web Bot</title>
@@ -11,333 +13,323 @@
 <style>
 
 * {
+
     box-sizing: border-box;
+
 }
 
 body {
+
     margin: 0;
+
     background-color: #a8dba8;
+
     background-image: url('./background.png');
+
     background-size: cover;
+
     background-position: center;
+
     background-repeat: no-repeat;
+
     background-attachment: fixed;
+
     font-family: Arial, Helvetica, sans-serif;
+
 }
 
 .container {
+
     background: transparent;
+
     max-width: 430px;
+
     min-height: 100vh;
+
     margin: auto;
-    padding: 12px 15px 25px;
+
+    padding: 25px;
+
     text-align: center;
+
 }
 
-/* GENERAL BUTTONS */
-
 button {
+
     background: #229ed9;
+
     color: white;
+
     border: 0;
+
     border-radius: 8px;
+
     padding: 14px;
+
     width: 100%;
+
     font-size: 16px;
+
     margin-top: 12px;
+
     cursor: pointer;
+
 }
 
 h2 {
-    font-size: 26px;
-    font-weight: bold;
-    color: white;
-}
 
-/* TELEGRAM CHAT REVEAL */
+    font-size: 26px;
+
+    font-weight: bold;
+
+    color: white;
+
+}
 
 #message {
-    display: block;
-    width: calc(100% + 10px);
+
+    display: none;
+
+    width: 100%;
+
     max-width: 520px;
-    margin: 0 0 25px -5px;
-    background: transparent;
+
+    margin: 25px auto;
+
+    background: white;
+
     border-radius: 18px;
+
     overflow: hidden;
 
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-18px);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
 
-    transition:
-        max-height 1.3s ease,
-        opacity 0.6s ease,
-        transform 0.7s ease;
 }
-
-#message.open {
-    max-height: 5000px;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* TELEGRAM HEADER */
-
-.chat-header {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    width: 100%;
-    padding: 12px 10px;
-    background: rgba(255,255,255,0.96);
-    border-radius: 13px;
-    margin-bottom: 12px;
-    text-align: left;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-}
-
-.telegram-logo {
-    width: 39px;
-    height: 39px;
-    min-width: 39px;
-    border-radius: 50%;
-    background: #229ed9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-}
-
-.telegram-logo svg {
-    width: 23px;
-    height: 23px;
-    fill: white;
-}
-
-.profile-picture {
-    width: 43px;
-    height: 43px;
-    min-width: 43px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #229ed9;
-}
-
-.header-details {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    min-width: 0;
-}
-
-.header-title {
-    font-size: 16px;
-    font-weight: bold;
-    color: #222;
-}
-
-.header-status {
-    font-size: 12px;
-    color: #777;
-    margin-top: 3px;
-}
-
-/* DATE ABOVE START MESSAGE */
-
-.chat-date {
-    display: table;
-    margin: 12px auto;
-    padding: 6px 13px;
-    border-radius: 15px;
-    background: rgba(75,90,80,0.7);
-    color: white;
-    font-size: 12px;
-}
-
-/* TELEGRAM /START MESSAGE */
-
-.start-message {
-    display: table;
-    margin: 0 5px 13px auto;
-    padding: 9px 15px;
-    background: #d5f5c9;
-    color: #222;
-    border-radius: 15px 15px 3px 15px;
-    font-size: 14px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
-}
-
-/* VIDEO */
 
 #message video {
+
     display: block;
+
     width: 100%;
+
     height: auto;
+
     object-fit: cover;
+
 }
 
-/* CAPTION */
-
 #message .caption {
+
     background: white;
+
     color: #111;
+
     padding: 20px;
+
     text-align: left;
+
     font-size: 18px;
+
     font-weight: normal;
+
     line-height: 1.6;
+
 }
 
 #message .caption a:not(.admin-button) {
+
     color: #168acb;
+
     font-weight: bold;
+
     text-decoration: none;
+
     overflow-wrap: anywhere;
+
 }
 
 .payment-line {
+
     display: flex;
+
     align-items: center;
+
     flex-wrap: wrap;
+
     gap: 5px;
+
     font-size: 16px;
+
     line-height: 2;
+
 }
 
 .payment-name,
+
 .dm-label {
+
     font-weight: 900;
+
 }
 
 .brand-logo {
+
     width: 20px;
+
     height: 20px;
+
     object-fit: contain;
+
     display: inline-block;
+
     vertical-align: middle;
+
 }
 
-/* ADMIN BUTTON */
-
 @keyframes adminGlow {
+
     0%, 100% {
+
         box-shadow: 0 0 4px #38bdf8,
+
                     0 0 8px #38bdf8;
+
     }
 
     50% {
+
         box-shadow: 0 0 12px #38bdf8,
+
                     0 0 25px #38bdf8;
+
     }
+
 }
 
 .admin-button {
+
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 4px;
+
     padding: 3px 9px;
+
     margin-left: 2px;
+
     border-radius: 20px;
+
     background: linear-gradient(135deg, #36bafa, #087bd3);
+
     color: white !important;
+
     font-size: 14px;
+
     font-weight: 900;
+
     text-decoration: none;
+
     vertical-align: middle;
+
     animation: adminGlow 1.8s ease-in-out infinite;
+
 }
 
 .admin-button svg {
+
     width: 15px;
+
     height: 15px;
+
     fill: white;
+
 }
 
-/* ORIGINAL BOTTOM ADMIN STYLES */
-
 .bottom-admin {
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 10px;
+
     background: linear-gradient(135deg,#16a5ed,#087bd3);
+
     color: white;
+
     text-decoration: none;
+
     font-size: 15px;
+
     font-weight: bold;
+
     padding: 9px 12px;
+
     border-radius: 40px;
+
     margin-top: 18px;
+
     margin-bottom: 15px;
+
 }
 
 .telegram-circle {
+
     width: 34px;
+
     height: 34px;
+
     border-radius: 50%;
+
     background: white;
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     flex-shrink: 0;
+
 }
 
 .telegram-circle svg {
+
     width: 21px;
+
     height: 21px;
+
     fill: #168bd2;
+
 }
 
-/* EMOJIS REMAIN STATIC */
+/* Slow blinking animation for all emojis */
 
 .emoji {
+
     display: inline-block;
+
+    
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .emoji,
-    .admin-button,
-    #message {
+
+    .admin-button {
+
         animation: none;
-        transition: none;
+
     }
+
 }
-
-/* BTC AND USDT COPY BUTTONS */
-
-.crypto-copy {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 54px;
-    padding: 13px;
-    margin-top: 12px;
-    margin-bottom: 15px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #168eea, #075de5);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.crypto-copy svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: white;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-}
-
-/* GLASSY GLITTER START BUTTON */
-
+/* Glassy glitter START button */
 #start {
     position: fixed;
     bottom: 55px;
@@ -382,8 +374,8 @@ h2 {
     0% { left: -100%; }
     100% { left: 150%; }
 }
-
 </style>
+    
 
 </head>
 
@@ -395,59 +387,15 @@ h2 {
 
 <div id="message">
 
-    <!-- TELEGRAM HEADER -->
-
-    <div class="chat-header">
-
-        <a class="telegram-logo"
-           href="https://t.me/FreakzTG"
-           target="_blank"
-           rel="noopener"
-           aria-label="Contact Admin">
-
-            <svg viewBox="0 0 24 24">
-                <path d="M21.8 3.2 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.3.2z"/>
-            </svg>
-
-        </a>
-
-        <img
-            class="profile-picture"
-            src="./WhatsApp%20Image%202026-12-26%20at%2010.17.14%20AM.jpeg"
-            alt="Profile picture"
-        >
-
-        <div class="header-details">
-
-            <div class="header-title">C*Ps &amp; Pytz</div>
-
-            <div class="header-status">bot</div>
-
-        </div>
-
-    </div>
-
-    <!-- DATE -->
-
-    <div class="chat-date" id="chatDate"></div>
-
-    <!-- START MESSAGE -->
-
-    <div class="start-message">/start</div>
-
-    <!-- ORIGINAL VIDEO -->
-
     <video id="myVideo" playsinline preload="metadata" loop>
 
         <source src="video_2026-12-12_17-09-43.mp4" type="video/mp4">
 
     </video>
 
-    <!-- ORIGINAL CAPTION -->
-
     <div class="caption">
 
-        <br>{C*Ps &amp; Pytz} (🏅 <strong>PREMIUM</strong> 🏅)
+        <br>{C*Ps & Pytz} (🏅 <strong>PREMIUM</strong> 🏅)
 
         <p>
 
@@ -487,27 +435,17 @@ h2 {
 
         <p><strong>Bitcoin</strong> (BTC):</p>
 
-        <button class="crypto-copy" onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn', this)">
+        <button onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn')">
 
-            <svg viewBox="0 0 24 24">
-                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
-            </svg>
-
-            <span>Copy BTC Address</span>
+            📋 Copy BTC Address
 
         </button>
 
         <p><strong>USDT</strong> (BEP20):</p>
 
-        <button class="crypto-copy" onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903', this)">
+        <button onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903')">
 
-            <svg viewBox="0 0 24 24">
-                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
-            </svg>
-
-            <span>Copy USDT Address</span>
+            📋 Copy USDT Address
 
         </button>
 
@@ -573,82 +511,121 @@ h2 {
 
 <script>
 
-/* COPY PAYMENT ADDRESSES */
+/* Copy payment addresses */
 
-function copyText(text, button) {
+function copyText(text) {
 
-    const label = button.querySelector("span");
-    const originalText = label.textContent;
+    navigator.clipboard.writeText(text)
 
-    function copied() {
-        label.textContent = "Copied!";
+        .then(() => alert("Copied successfully!"))
 
-        setTimeout(() => {
-            label.textContent = originalText;
-        }, 1800);
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-
-        navigator.clipboard.writeText(text)
-            .then(copied)
-            .catch(() => fallbackCopy(text, copied));
-
-    } else {
-
-        fallbackCopy(text, copied);
-
-    }
+        .catch(() => alert("Please copy manually."));
 
 }
 
-function fallbackCopy(text, onSuccess) {
-
-    const temporaryInput = document.createElement("textarea");
-
-    temporaryInput.value = text;
-    temporaryInput.style.position = "fixed";
-    temporaryInput.style.opacity = "0";
-
-    document.body.appendChild(temporaryInput);
-
-    temporaryInput.select();
-
-    try {
-
-        document.execCommand("copy");
-        onSuccess();
-
-    } catch (error) {
-
-        alert("Please copy manually.");
-
-    }
-
-    temporaryInput.remove();
-
-}
-
-/* START THE BOT */
+/* Start the bot */
 
 function startBot() {
 
     document.getElementById("start").style.display = "none";
 
-    const message = document.getElementById("message");
-
-    message.classList.add("open");
-
-    document.getElementById("chatDate").textContent =
-        new Date().toLocaleDateString(undefined, {
-            month: "long",
-            day: "numeric",
-            year: "numeric"
-        });
+    document.getElementById("message").style.display = "block";
 
     document.getElementById("myVideo").play().catch(() => {});
 
 }
+
+/* Apply slow blinking to emojis throughout the page */
+
+function blinkEmojis() {
+
+    const emojiRegex =
+
+        /(\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\p{Emoji_Modifier})?)*)/gu;
+
+    const walker = document.createTreeWalker(
+
+        document.body,
+
+        NodeFilter.SHOW_TEXT,
+
+        {
+
+            acceptNode(node) {
+
+                if (!node.textContent.trim()) {
+
+                    return NodeFilter.FILTER_REJECT;
+
+                }
+
+                const parent = node.parentElement;
+
+                if (!parent ||
+
+                    parent.closest('script, style, svg, .emoji')) {
+
+                    return NodeFilter.FILTER_REJECT;
+
+                }
+
+                return NodeFilter.FILTER_ACCEPT;
+
+            }
+
+        }
+
+    );
+
+    const textNodes = [];
+
+    while (walker.nextNode()) {
+
+        textNodes.push(walker.currentNode);
+
+    }
+
+    textNodes.forEach(node => {
+
+        const parts = node.textContent.split(emojiRegex);
+
+        if (parts.length === 1) return;
+
+        const fragment = document.createDocumentFragment();
+
+        parts.forEach(part => {
+
+            if (!part) return;
+
+            if (/\p{Extended_Pictographic}/u.test(part)) {
+
+                const span = document.createElement('span');
+
+                span.className = 'emoji';
+
+                span.textContent = part;
+
+                fragment.appendChild(span);
+
+            } else {
+
+                fragment.appendChild(
+
+                    document.createTextNode(part)
+
+                );
+
+            }
+
+        });
+
+        node.parentNode.replaceChild(fragment, node);
+
+    });
+
+}
+
+blinkEmojis();
 
 </script>
 
