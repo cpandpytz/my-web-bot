@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>My Web Bot</title>
@@ -13,545 +11,360 @@
 <style>
 
 * {
-
     box-sizing: border-box;
-
 }
 
 body {
-
     margin: 0;
-
     background-color: #a8dba8;
-
     background-image: url('./background.png');
-
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
-
     background-attachment: fixed;
-
     font-family: Arial, Helvetica, sans-serif;
-
 }
 
 .container {
-
     background: transparent;
-
     max-width: 430px;
-
     min-height: 100vh;
-
     margin: auto;
-
     padding: 25px;
-
     text-align: center;
-
 }
 
 button {
-
     background: #229ed9;
-
     color: white;
-
     border: 0;
-
     border-radius: 8px;
-
     padding: 14px;
-
     width: 100%;
-
     font-size: 16px;
-
     margin-top: 12px;
-
     cursor: pointer;
-
 }
 
 h2 {
-
     font-size: 26px;
-
     font-weight: bold;
-
     color: white;
-
 }
 
 #message {
-
     display: none;
-
     width: 100%;
-
     max-width: 520px;
-
     margin: 25px auto;
-
     background: white;
-
     border-radius: 18px;
-
     overflow: hidden;
-
     box-shadow: 0 4px 18px rgba(0,0,0,0.12);
-
 }
 
 #message video {
-
     display: block;
-
     width: 100%;
-
     height: auto;
-
     object-fit: cover;
-
 }
 
 #message .caption {
-
     background: white;
-
     color: #111;
-
     padding: 20px;
-
     text-align: left;
-
     font-size: 18px;
-
     font-weight: normal;
-
     line-height: 1.6;
-
 }
 
 #message .caption a:not(.admin-button) {
-
     color: #168acb;
-
     font-weight: bold;
-
     text-decoration: none;
-
     overflow-wrap: anywhere;
-
 }
 
 .payment-line {
-
     display: flex;
-
     align-items: center;
-
     flex-wrap: wrap;
-
     gap: 5px;
-
     font-size: 16px;
-
     line-height: 2;
-
 }
 
 .payment-name,
-
 .dm-label {
-
     font-weight: 900;
-
 }
 
 .brand-logo {
-
     width: 20px;
-
     height: 20px;
-
     object-fit: contain;
-
     display: inline-block;
-
     vertical-align: middle;
-
 }
 
 @keyframes adminGlow {
-
     0%, 100% {
-
         box-shadow: 0 0 4px #38bdf8,
-
                     0 0 8px #38bdf8;
-
     }
 
     50% {
-
         box-shadow: 0 0 12px #38bdf8,
-
                     0 0 25px #38bdf8;
-
     }
-
 }
 
 .admin-button {
-
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 4px;
-
     padding: 3px 9px;
-
     margin-left: 2px;
-
     border-radius: 20px;
-
     background: linear-gradient(135deg, #36bafa, #087bd3);
-
     color: white !important;
-
     font-size: 14px;
-
     font-weight: 900;
-
     text-decoration: none;
-
     vertical-align: middle;
-
     animation: adminGlow 1.8s ease-in-out infinite;
-
 }
 
 .admin-button svg {
-
     width: 15px;
-
     height: 15px;
-
     fill: white;
-
 }
 
 .bottom-admin {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 10px;
-
     background: linear-gradient(135deg,#16a5ed,#087bd3);
-
     color: white;
-
     text-decoration: none;
-
     font-size: 15px;
-
     font-weight: bold;
-
     padding: 9px 12px;
-
     border-radius: 40px;
-
     margin-top: 18px;
-
     margin-bottom: 15px;
-
 }
 
 .telegram-circle {
-
     width: 34px;
-
     height: 34px;
-
     border-radius: 50%;
-
     background: white;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     flex-shrink: 0;
-
 }
 
 .telegram-circle svg {
-
     width: 21px;
-
     height: 21px;
-
     fill: #168bd2;
-
 }
 
 /* Slow blinking animation for all emojis */
 
 .emoji {
-
     display: inline-block;
-
-    
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .emoji,
-
     .admin-button {
-
         animation: none;
-
     }
-
 }
 
-/* ADDED: TELEGRAM HEADER */
+/* ADDED TELEGRAM TOP NAVIGATION */
+
+.telegram-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% + 50px);
+    margin: -25px -25px 0;
+    padding: 35px 18px 20px;
+    min-height: 125px;
+    background: rgba(255,255,255,0.96);
+    color: #222;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-close {
+    font-size: 35px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.nav-title {
+    font-size: 26px;
+    font-weight: normal;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-down {
+    font-size: 29px;
+    line-height: 1;
+}
+
+.nav-menu {
+    font-size: 29px;
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+/* ADDED PROFILE CARD */
 
 .chat-header {
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     padding: 15px 12px;
-
-    background: rgba(255,255,255,0.95);
-
-    border-radius: 18px;
-
-    margin-bottom: 18px;
-
+    background: rgba(255,255,255,0.96);
+    border-radius: 20px;
+    margin-top: 18px;
+    margin-bottom: 0;
     text-align: left;
-
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
 .telegram-logo {
-
     width: 65px;
-
     height: 65px;
-
     min-width: 65px;
-
     border-radius: 50%;
-
     background: #168bd2;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     text-decoration: none;
-
 }
 
 .telegram-logo svg {
-
     width: 38px;
-
     height: 38px;
-
     fill: white;
-
 }
 
 .profile-picture {
-
     width: 70px;
-
     height: 70px;
-
     min-width: 70px;
-
     border-radius: 50%;
-
     object-fit: cover;
-
     border: 3px solid #229ed9;
-
 }
 
 .header-details {
-
     text-align: left;
-
 }
 
 .header-title {
-
     font-size: 21px;
-
     font-weight: bold;
-
     color: #222;
-
 }
 
 .header-status {
-
     font-size: 16px;
-
     color: #888;
-
     margin-top: 4px;
-
 }
 
-/* ADDED: DATE */
+/* ADDED DATE PILL */
 
 .chat-date {
-
     display: table;
-
     margin: 15px auto 35px;
-
     padding: 8px 17px;
-
     border-radius: 25px;
-
     background: rgba(80,90,80,0.65);
-
     color: white;
-
     font-size: 16px;
-
 }
 
-/* ADDED: /START MESSAGE */
+/* ADDED /START BUBBLE */
 
 .start-message {
-
     display: table;
-
     margin: 0 5px 15px auto;
-
     padding: 10px 18px;
-
     background: #d5f5c9;
-
     color: #333;
-
     border-radius: 20px 20px 4px 20px;
-
     font-size: 17px;
-
 }
 
 /* ORIGINAL GLASSY GLITTER START BUTTON */
 
 #start {
-
     position: fixed;
-
     bottom: 55px;
-
     left: 50%;
-
     transform: translateX(-50%);
-
     width: 165px;
-
     padding: 16px 25px;
-
     border-radius: 40px;
-
     color: white;
-
     font-size: 17px;
-
     font-weight: bold;
-
     background: linear-gradient(
-
         135deg,
-
         rgba(0, 145, 255, 0.75),
-
         rgba(70, 90, 255, 0.65)
-
     );
-
     border: 2px solid rgba(255,255,255,0.85);
-
     backdrop-filter: blur(12px);
-
     -webkit-backdrop-filter: blur(12px);
-
     box-shadow: 0 0 15px rgba(70,180,255,0.5);
-
     overflow: hidden;
-
     z-index: 999;
-
 }
 
 #start::before {
-
     content: "";
-
     position: absolute;
-
     top: 0;
-
     left: -100%;
-
     width: 60%;
-
     height: 100%;
-
     background: linear-gradient(
-
         120deg,
-
         transparent,
-
         rgba(255,255,255,0.7),
-
         transparent
-
     );
-
     animation: glitter 3s infinite;
-
 }
 
 @keyframes glitter {
-
     0% { left: -100%; }
-
     100% { left: 150%; }
-
 }
 
 </style>
@@ -564,18 +377,37 @@ h2 {
 
 <button id="start" onclick="startBot()">START</button>
 
-<div id="message">
+<!-- TELEGRAM TOP NAVIGATION -->
 
-    <!-- ADDED TELEGRAM HEADER -->
+<div id="chatInterface" style="display:none;">
+
+    <div class="telegram-nav">
+
+        <div class="nav-left">
+
+            <span class="nav-close">×</span>
+
+            <span class="nav-title">CPs &amp; Pytz</span>
+
+        </div>
+
+        <div class="nav-right">
+
+            <span class="nav-down">⌄</span>
+
+            <span class="nav-menu">⋮</span>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE CARD -->
 
     <div class="chat-header">
 
         <a class="telegram-logo"
-
            href="https://t.me/FreakzTG"
-
            target="_blank"
-
            rel="noopener">
 
             <svg viewBox="0 0 24 24">
@@ -587,13 +419,9 @@ h2 {
         </a>
 
         <img
-
             class="profile-picture"
-
             src="./WhatsApp%20Image%202026-12-26%20at%2010.17.14%20AM.jpeg"
-
             alt="Profile picture"
-
         >
 
         <div class="header-details">
@@ -606,23 +434,25 @@ h2 {
 
     </div>
 
-    <!-- ADDED DATE -->
+    <!-- DATE ON GREEN BACKGROUND -->
 
     <div class="chat-date" id="chatDate"></div>
 
-    <!-- ADDED /START BUBBLE -->
+    <!-- /START ON GREEN BACKGROUND -->
 
     <div class="start-message">/start</div>
 
-    <!-- ORIGINAL VIDEO -->
+</div>
+
+<!-- ORIGINAL MESSAGE CARD -->
+
+<div id="message">
 
     <video id="myVideo" playsinline preload="metadata" loop>
 
         <source src="video_2026-12-12_17-09-43.mp4" type="video/mp4">
 
     </video>
-
-    <!-- ORIGINAL CAPTION -->
 
     <div class="caption">
 
@@ -759,6 +589,8 @@ function copyText(text) {
 function startBot() {
 
     document.getElementById("start").style.display = "none";
+
+    document.getElementById("chatInterface").style.display = "block";
 
     document.getElementById("message").style.display = "block";
 
