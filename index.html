@@ -405,13 +405,13 @@ h2 {
 
         <p><strong>Bitcoin</strong> (BTC):</p>
 
-        <button onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn')">
+        <button onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn', 'BTC Address')">
             📋 Copy BTC Address
         </button>
 
         <p><strong>USDT</strong> (BEP20):</p>
 
-        <button onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903')">
+        <button onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903', 'USDT Address')">
             📋 Copy USDT Address
         </button>
 
@@ -466,11 +466,11 @@ h2 {
 
 /* Copy payment addresses */
 
-function copyText(text) {
+function copyText(text, addressType) {
 
     navigator.clipboard.writeText(text)
 
-        .then(() => alert("Copied successfully!"))
+        .then(() => alert(addressType + " copied successfully!"))
 
         .catch(() => alert("Please copy manually."));
 
