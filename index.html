@@ -191,73 +191,31 @@ h2 {
     }
 }
 
-/* Telegram navigation bar */
-
-.telegram-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: calc(100% + 50px);
-    min-height: 105px;
-    margin: -25px -25px 30px;
-    padding: 25px 18px 18px;
-    background: rgba(255,255,255,0.96);
-    color: #222;
-}
-
-.nav-left {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.nav-close {
-    font-size: 35px;
-    font-weight: 300;
-    line-height: 1;
-}
-
-.nav-title {
-    font-size: 26px;
-    font-weight: normal;
-}
-
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.nav-down {
-    font-size: 29px;
-    line-height: 1;
-}
-
-.nav-menu {
-    font-size: 29px;
-    line-height: 1;
-}
-
 /* Telegram profile card */
+
+#chatInterface {
+    width: calc(100% + 50px);
+    margin-left: -25px;
+}
 
 .chat-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: 100%;
+    gap: 16px;
+    width: 97%;
     min-height: 90px;
-    padding: 12px 10px;
+    padding: 12px 12px;
     background: rgba(255,255,255,0.96);
-    border-radius: 20px;
+    border-radius: 25px;
     margin: 0 auto;
     text-align: left;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
 .telegram-logo {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
     border-radius: 50%;
     background: #168bd2;
     display: flex;
@@ -273,9 +231,9 @@ h2 {
 }
 
 .profile-picture {
-    width: 64px;
-    height: 64px;
-    min-width: 64px;
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #229ed9;
@@ -292,7 +250,7 @@ h2 {
 }
 
 .header-status {
-    font-size: 16px;
+    font-size: 17px;
     color: #888;
     margin-top: 4px;
 }
@@ -301,12 +259,12 @@ h2 {
 
 .chat-date {
     display: table;
-    margin: 16px auto 35px;
-    padding: 8px 17px;
-    border-radius: 25px;
+    margin: 16px auto 40px;
+    padding: 8px 18px;
+    border-radius: 30px;
     background: rgba(55,105,45,0.72);
     color: white;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 /* Start bubble */
@@ -379,18 +337,6 @@ h2 {
 <!-- Telegram profile, date and start message -->
 
 <div id="chatInterface" style="display:none;">
-
-    <div class="telegram-nav">
-        <div class="nav-left">
-            <span class="nav-close">×</span>
-            <span class="nav-title">CPs &amp; Pytz</span>
-        </div>
-
-        <div class="nav-right">
-            <span class="nav-down">⌄</span>
-            <span class="nav-menu">⋮</span>
-        </div>
-    </div>
 
     <div class="chat-header">
 
