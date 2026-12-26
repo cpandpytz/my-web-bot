@@ -1,434 +1,657 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C*Ps & Pytz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Web Bot</title>
 
 <style>
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #dce9e2 url("./background.png") center center / cover fixed;
-  color: #222;
+    margin: 0;
+    background-color: #a8dba8;
+    background-image: url('./background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .container {
-  width: 100%;
-  max-width: 460px;
-  min-height: 100vh;
-  margin: auto;
-  padding: 12px 10px 100px;
+    background: transparent;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 12px 15px 25px;
+    text-align: center;
 }
 
-/* START BUTTON */
-#start {
-  position: fixed;
-  bottom: 55px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 165px;
-  padding: 15px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 30px;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  background: linear-gradient(135deg, #168eea, #0866c6);
-  box-shadow: 0 5px 25px rgba(0,120,255,.4);
-  backdrop-filter: blur(12px);
-  cursor: pointer;
-  overflow: hidden;
-  z-index: 10;
+/* GENERAL BUTTONS */
+
+button {
+    background: #229ed9;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 14px;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 12px;
+    cursor: pointer;
 }
 
-#start::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    110deg,
-    transparent,
-    rgba(255,255,255,.45),
-    transparent
-  );
-  animation: glitter 2.5s infinite;
+h2 {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
 }
 
-@keyframes glitter {
-  100% { left: 150%; }
+/* TELEGRAM CHAT REVEAL */
+
+#message {
+    display: block;
+    width: calc(100% + 10px);
+    max-width: 520px;
+    margin: 0 0 25px -5px;
+    background: transparent;
+    border-radius: 18px;
+    overflow: hidden;
+
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-18px);
+
+    transition:
+        max-height 1.3s ease,
+        opacity 0.6s ease,
+        transform 0.7s ease;
 }
 
-/* CHAT SCREEN DROPDOWN */
-#chatScreen {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform: translateY(-18px);
-  transition:
-    max-height 1.2s ease,
-    opacity .55s ease,
-    transform .65s ease;
-}
-
-#chatScreen.open {
-  max-height: 5000px;
-  opacity: 1;
-  transform: translateY(0);
+#message.open {
+    max-height: 5000px;
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* TELEGRAM HEADER */
-.header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 8px 14px;
-  background: rgba(255,255,255,.9);
-  border-radius: 14px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 12px 10px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 13px;
+    margin-bottom: 12px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
 }
 
-.telegram-link {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #229ed9;
-  text-decoration: none;
+.telegram-logo {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 50%;
+    background: #229ed9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
 
-.telegram-link svg {
-  width: 25px;
-  height: 25px;
-  fill: white;
+.telegram-logo svg {
+    width: 23px;
+    height: 23px;
+    fill: white;
 }
 
-.profile {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #229ed9;
+.profile-picture {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #229ed9;
 }
 
-.header-info {
-  text-align: left;
-  min-width: 0;
+.header-details {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
 }
 
 .header-title {
-  font-size: 16px;
-  font-weight: bold;
+    font-size: 16px;
+    font-weight: bold;
+    color: #222;
 }
 
-.header-subtitle {
-  color: #777;
-  font-size: 12px;
-  margin-top: 3px;
+.header-status {
+    font-size: 12px;
+    color: #777;
+    margin-top: 3px;
 }
 
-/* DATE */
-.date-label {
-  width: fit-content;
-  margin: 12px auto;
-  padding: 6px 14px;
-  border-radius: 15px;
-  background: rgba(80,100,90,.65);
-  color: white;
-  font-size: 12px;
+/* DATE ABOVE START MESSAGE */
+
+.chat-date {
+    display: table;
+    margin: 12px auto;
+    padding: 6px 13px;
+    border-radius: 15px;
+    background: rgba(75,90,80,0.7);
+    color: white;
+    font-size: 12px;
 }
 
-/* START MESSAGE */
-.start-bubble {
-  width: fit-content;
-  margin: 0 5px 15px auto;
-  padding: 9px 15px;
-  background: #d5f5c9;
-  border-radius: 15px 15px 3px 15px;
-  font-size: 14px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+/* TELEGRAM /START MESSAGE */
+
+.start-message {
+    display: table;
+    margin: 0 5px 13px auto;
+    padding: 9px 15px;
+    background: #d5f5c9;
+    color: #222;
+    border-radius: 15px 15px 3px 15px;
+    font-size: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
 }
 
-/* VIDEO AND CAPTION */
-.content-card {
-  width: calc(100% - 8px);
-  margin: 0 auto 0 0;
-  background: #fff;
-  border-radius: 13px;
-  overflow: hidden;
-  box-shadow: 0 2px 9px rgba(0,0,0,.12);
+/* VIDEO */
+
+#message video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
 }
 
-video {
-  display: block;
-  width: 100%;
-  background: #000;
+/* CAPTION */
+
+#message .caption {
+    background: white;
+    color: #111;
+    padding: 20px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 1.6;
 }
 
-.caption {
-  padding: 17px 14px 20px;
-  text-align: left;
-  font-size: 14px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
+#message .caption a:not(.admin-button) {
+    color: #168acb;
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
-.caption-title {
-  font-weight: bold;
-  font-size: 16px;
-  margin-bottom: 10px;
+.payment-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 16px;
+    line-height: 2;
 }
 
-.section-title {
-  font-weight: bold;
-  margin-top: 17px;
-  margin-bottom: 7px;
+.payment-name,
+.dm-label {
+    font-weight: 900;
 }
 
-.caption a {
-  color: #1685d5;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+.brand-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
 }
 
-/* CRYPTO COPY BUTTONS */
-.crypto-label {
-  font-weight: bold;
-  margin-top: 13px;
-  margin-bottom: 7px;
+/* ADMIN BUTTON */
+
+@keyframes adminGlow {
+    0%, 100% {
+        box-shadow: 0 0 4px #38bdf8,
+                    0 0 8px #38bdf8;
+    }
+
+    50% {
+        box-shadow: 0 0 12px #38bdf8,
+                    0 0 25px #38bdf8;
+    }
 }
+
+.admin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 3px 9px;
+    margin-left: 2px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #36bafa, #087bd3);
+    color: white !important;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    vertical-align: middle;
+    animation: adminGlow 1.8s ease-in-out infinite;
+}
+
+.admin-button svg {
+    width: 15px;
+    height: 15px;
+    fill: white;
+}
+
+/* ORIGINAL BOTTOM ADMIN STYLES */
+
+.bottom-admin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg,#16a5ed,#087bd3);
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 9px 12px;
+    border-radius: 40px;
+    margin-top: 18px;
+    margin-bottom: 15px;
+}
+
+.telegram-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.telegram-circle svg {
+    width: 21px;
+    height: 21px;
+    fill: #168bd2;
+}
+
+/* EMOJIS REMAIN STATIC */
+
+.emoji {
+    display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .emoji,
+    .admin-button,
+    #message {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* BTC AND USDT COPY BUTTONS */
 
 .crypto-copy {
-  width: 100%;
-  min-height: 48px;
-  border: none;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #269ee8, #0877ce);
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  cursor: pointer;
-  margin-bottom: 13px;
-  box-shadow: 0 3px 9px rgba(0,120,210,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 13px;
+    margin-top: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #168eea, #075de5);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .crypto-copy svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: white;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
-/* PAYMENT LOGOS */
-.payment-logos {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 12px 0;
+/* GLASSY GLITTER START BUTTON */
+
+#start {
+    position: fixed;
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 165px;
+    padding: 16px 25px;
+    border-radius: 40px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 145, 255, 0.75),
+        rgba(70, 90, 255, 0.65)
+    );
+    border: 2px solid rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 15px rgba(70,180,255,0.5);
+    overflow: hidden;
+    z-index: 999;
 }
 
-.payment-logos img {
-  width: 55px;
-  height: 35px;
-  object-fit: contain;
+#start::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.7),
+        transparent
+    );
+    animation: glitter 3s infinite;
 }
 
-/* ADMIN LINK */
-.admin-link {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 10px 17px;
-  background: #168eea;
-  color: white !important;
-  border-radius: 20px;
-  font-weight: bold;
-  box-shadow: 0 3px 12px rgba(0,120,255,.25);
+@keyframes glitter {
+    0% { left: -100%; }
+    100% { left: 150%; }
 }
 
-.emoji {
-  display: inline-block;
-}
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-  <button id="start" onclick="startBot()">START</button>
+<button id="start" onclick="startBot()">START</button>
 
-  <div id="chatScreen">
+<div id="message">
 
-    <div class="header">
+    <!-- TELEGRAM HEADER -->
 
-      <a class="telegram-link"
-         href="https://t.me/FreakzTG"
-         target="_blank"
-         aria-label="Contact Admin">
+    <div class="chat-header">
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21.9 3.2c.3-1.1-.8-1.5-1.6-1.2L2.1 9.1c-1.2.5-1.1 1.3-.2 1.6l4.7 1.5 1.8 5.7c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L21.9 3.2zM8.2 11.8l9.2-5.8c.5-.3.9-.1.5.2l-7.6 7-.3 3.1-1.8-4.5z"/>
-        </svg>
-      </a>
+        <a class="telegram-logo"
+           href="https://t.me/FreakzTG"
+           target="_blank"
+           rel="noopener"
+           aria-label="Contact Admin">
 
-      <img
-        class="profile"
-        src="./WhatsApp%20Image%202026-12-26%20at%2010.17.14%20AM.jpeg"
-        alt="Profile picture"
-      >
+            <svg viewBox="0 0 24 24">
+                <path d="M21.8 3.2 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.3.2z"/>
+            </svg>
 
-      <div class="header-info">
-        <div class="header-title">C*Ps &amp; Pytz</div>
-        <div class="header-subtitle">bot</div>
-      </div>
+        </a>
+
+        <img
+            class="profile-picture"
+            src="./WhatsApp%20Image%202026-12-26%20at%2010.17.14%20AM.jpeg"
+            alt="Profile picture"
+        >
+
+        <div class="header-details">
+
+            <div class="header-title">C*Ps &amp; Pytz</div>
+
+            <div class="header-status">bot</div>
+
+        </div>
 
     </div>
 
-    <div class="date-label" id="dateLabel"></div>
+    <!-- DATE -->
 
-    <div class="start-bubble">/start</div>
+    <div class="chat-date" id="chatDate"></div>
 
-    <div class="content-card">
+    <!-- START MESSAGE -->
 
-      <video controls playsinline preload="metadata">
-        <source src="./video_2026-12-12_17-09-43.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
+    <div class="start-message">/start</div>
 
-      <div class="caption">
+    <!-- ORIGINAL VIDEO -->
 
-        <div class="caption-title">
-          {C*Ps &amp; Pytz} (🏅 PREMIUM 🏅)
-        </div>
+    <video id="myVideo" playsinline preload="metadata" loop>
 
-        🌸 ⏩ 5-13 yrs C*Ps - $20<br>
-        🌹 ⏩ 15-19 yrs PY*Tz - $15
+        <source src="video_2026-12-12_17-09-43.mp4" type="video/mp4">
 
-        <div class="section-title">💳 PAYMENT OPTIONS</div>
+    </video>
 
-        <strong>Rewarble Gift Card:</strong><br>
-        <a href="https://www.g2a.com/paypal-gift-card-20-usd-by-rewarble-global-i10000339995011"
-           target="_blank">
-          https://www.g2a.com/paypal-gift-card-20-usd-by-rewarble-global-i10000339995011
-        </a>
+    <!-- ORIGINAL CAPTION -->
 
-        <br><br>
+    <div class="caption">
 
-        <strong>Binance Gift Card:</strong><br>
-        <a href="https://www.g2a.com/binance-gift-card-20-usdt-key-i10000301475012?suid=7578b0a9-9ccf-418f-9ed6-e23b8255fe70"
-           target="_blank">
-          https://www.g2a.com/binance-gift-card-20-usdt-key-i10000301475012?suid=7578b0a9-9ccf-418f-9ed6-e23b8255fe70
-        </a>
+        <br>{C*Ps &amp; Pytz} (🏅 <strong>PREMIUM</strong> 🏅)
 
-        <div class="section-title">CRYPTO PAYMENT</div>
+        <p>
 
-        <div class="crypto-label">Bitcoin (BTC)</div>
+            🌸 ⏩ <strong>5-13</strong> yrs <strong>C*Ps</strong> - $20
+
+            <br><br>
+
+            🌹⏩ <strong>15-19</strong> yrs <strong>PY*Tz</strong> - $15
+
+        </p>
+
+        <br><strong>💰 PAYMENT OPTIONS:</strong>
+
+        <p>🎴 PURCHASE GIFT CARDS ⤵️</p>
+
+        <p>
+
+            💳 <strong>Rewarble</strong> Gift Card:<br>
+
+            <a href="https://www.g2a.com/paypal-gift-card-20-usd-by-rewarble-global-i10000339995011"
+
+               target="_blank" rel="noopener">https://www.g2a.com/paypal-gift-card-20-usd-by-rewarble-global-i10000339995011</a>
+
+        </p>
+
+        <p>
+
+            💳 <strong>Binance</strong> Gift Card:<br>
+
+            <a href="https://www.g2a.com/binance-gift-card-20-usdt-key-i10000301475012?suid=7578b0a9-9ccf-418f-9ed6-e23b8255fe70"
+
+               target="_blank" rel="noopener">https://www.g2a.com/binance-gift-card-20-usdt-key-i10000301475012?suid=7578b0a9-9ccf-418f-9ed6-e23b8255fe70</a>
+
+        </p>
+
+        <strong>💎 CRYPTO PAYMENT ⤵️</strong>
+
+        <p><strong>Bitcoin</strong> (BTC):</p>
 
         <button class="crypto-copy" onclick="copyText('1FYbTFu6nr4rK2oGhaYS2S87RbXfDwo8dn', this)">
-          <svg viewBox="0 0 24 24">
-            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
-          </svg>
-          <span>Copy BTC Address</span>
+
+            <svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+            </svg>
+
+            <span>Copy BTC Address</span>
+
         </button>
 
-        <div class="crypto-label">USDT (BEP20)</div>
+        <p><strong>USDT</strong> (BEP20):</p>
 
         <button class="crypto-copy" onclick="copyText('0xa633905bdeb5279e1a23b65ee52e9e0953af8903', this)">
-          <svg viewBox="0 0 24 24">
-            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
-          </svg>
-          <span>Copy USDT Address</span>
+
+            <svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+            </svg>
+
+            <span>Copy USDT Address</span>
+
         </button>
 
-        <div class="section-title">OTHER PAYMENT OPTIONS</div>
+        <p class="payment-line">
 
-        <div class="payment-logos">
-          <img src="https://cdn.simpleicons.org/paypal/003087" alt="PayPal">
-          <img src="https://cdn.simpleicons.org/cashapp/00D632" alt="Cash App">
-        </div>
+            For
 
-        <strong>Need assistance?</strong><br>
+            <img class="brand-logo"
 
-        <a class="admin-link"
-           href="https://t.me/FreakzTG"
-           target="_blank">
-          DM Admin
-        </a>
+                 src="https://cdn.simpleicons.org/paypal/003087"
 
-        <br><br>
+                 alt="PayPal logo">
 
-        Send A Payment Screenshot to Admin Here:
-        <a href="https://t.me/FreakzTG" target="_blank">FreakzTG</a>
+            <span class="payment-name">PayPal</span>,
 
-        <br><br>
+            <img class="brand-logo"
 
-        Then: You get it right away💯
+                 src="https://cdn.simpleicons.org/cashapp/00D632"
 
-      </div>
+                 alt="Cash App logo">
+
+            <span class="payment-name">Cash App</span>
+
+            or any other payment method,
+
+            <span class="dm-label">DM:</span>
+
+            <a class="admin-button"
+
+               href="https://t.me/FreakzTG"
+
+               target="_blank" rel="noopener">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M21.8 3.2 18.7 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.3.2z"/>
+
+                </svg>
+
+                Admin
+
+            </a>
+
+        </p>
+
+        <p>
+
+            📩 Send A <strong>Payment Screenshot</strong> to Admin Here:
+
+            <a href="https://t.me/FreakzTG"
+
+               target="_blank" rel="noopener">📲FreakzTG</a>
+
+        </p>
+
+        <p><strong>Then:</strong>You get it right away💯</p>
+
     </div>
 
-  </div>
+</div>
+
 </div>
 
 <script>
-function startBot() {
-  const startButton = document.getElementById("start");
-  const chatScreen = document.getElementById("chatScreen");
 
-  startButton.style.display = "none";
-  chatScreen.classList.add("open");
+/* COPY PAYMENT ADDRESSES */
 
-  document.getElementById("dateLabel").textContent =
-    new Date().toLocaleDateString(undefined, {
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    });
+function copyText(text, button) {
+
+    const label = button.querySelector("span");
+    const originalText = label.textContent;
+
+    function copied() {
+        label.textContent = "Copied!";
+
+        setTimeout(() => {
+            label.textContent = originalText;
+        }, 1800);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(text)
+            .then(copied)
+            .catch(() => fallbackCopy(text, copied));
+
+    } else {
+
+        fallbackCopy(text, copied);
+
+    }
+
 }
 
-async function copyText(text, button) {
-  const label = button.querySelector("span");
-  const originalText = label.textContent;
+function fallbackCopy(text, onSuccess) {
 
-  try {
-    await navigator.clipboard.writeText(text);
-    label.textContent = "Copied!";
-  } catch (error) {
     const temporaryInput = document.createElement("textarea");
-    temporaryInput.value = text;
-    document.body.appendChild(temporaryInput);
-    temporaryInput.select();
-    document.execCommand("copy");
-    temporaryInput.remove();
-    label.textContent = "Copied!";
-  }
 
-  setTimeout(() => {
-    label.textContent = originalText;
-  }, 1800);
+    temporaryInput.value = text;
+    temporaryInput.style.position = "fixed";
+    temporaryInput.style.opacity = "0";
+
+    document.body.appendChild(temporaryInput);
+
+    temporaryInput.select();
+
+    try {
+
+        document.execCommand("copy");
+        onSuccess();
+
+    } catch (error) {
+
+        alert("Please copy manually.");
+
+    }
+
+    temporaryInput.remove();
+
 }
+
+/* START THE BOT */
+
+function startBot() {
+
+    document.getElementById("start").style.display = "none";
+
+    const message = document.getElementById("message");
+
+    message.classList.add("open");
+
+    document.getElementById("chatDate").textContent =
+        new Date().toLocaleDateString(undefined, {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        });
+
+    document.getElementById("myVideo").play().catch(() => {});
+
+}
+
 </script>
 
 </body>
+
 </html>
